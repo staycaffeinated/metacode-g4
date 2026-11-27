@@ -22,15 +22,6 @@ entries:
         sourceTemplate: /spring/templates/javaapp/integrationTest/ApplicationIT.ftl
         destination: "{{testBasePackagePath}}/ApplicationIT.java"
 
-  - scope: project
-    archetype: AbstractIntegrationTest
-    when:
-      flavor: [javaapp]
-    facets:
-      - facet: integrationTest
-        sourceTemplate: /spring/templates/javaapp/integrationTest/AbstractIntegrationTest.ftl
-        destination: "{{testBasePackagePath}}/common/AbstractIntegrationTest.java"
-
   # ─── Common project files ─────────────────────────────────────────────────────
 
   - scope: project
