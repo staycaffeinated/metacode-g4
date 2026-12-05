@@ -74,7 +74,7 @@ public class ${Entity.className()} {
      * This is a secure random value with at least 160 bits of entropy, making it difficult for a hacker to guess.
      * This is a unique value in the database. This value can look like a positive or negative number.
      */
-    @Column(name=Columns.RESOURCE_ID, nullable=false)
+    @Column(name=Columns.RESOURCE_ID, nullable=false, unique=true)
     private String resourceId;
 
     @Column(name=Columns.TEXT, nullable = false)
