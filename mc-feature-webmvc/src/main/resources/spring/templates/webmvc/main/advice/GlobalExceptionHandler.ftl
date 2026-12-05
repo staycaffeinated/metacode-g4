@@ -176,7 +176,7 @@ public class ${GlobalExceptionHandler.className()} extends ResponseEntityExcepti
      */
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ProblemDetail> handleUncaughtException(RuntimeException ex) {
-        return problemDescription(ex.getMessage(), ex, HttpStatus.INTERNAL_SERVER_ERROR);
+        return problemDescription("An unexpected error occurred", ex, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     /**
