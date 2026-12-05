@@ -1,15 +1,10 @@
 <#include "/common/Copyright.ftl">
 package ${Exception.packageName()};
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.server.ResponseStatusException;
-
 /**
  * An ResourceNotFoundException indicates the desired resource was not found.
  */
-@ResponseStatus(value = HttpStatus.NOT_FOUND)
-public class ResourceNotFoundException extends ResponseStatusException {
+public class ResourceNotFoundException extends RuntimeException {
 
     private static final long serialVersionUID = 2377850524866118555L;
 
@@ -17,7 +12,7 @@ public class ResourceNotFoundException extends ResponseStatusException {
      * Default Constructor
      */
     public ResourceNotFoundException() {
-        super(HttpStatus.NOT_FOUND);
+        super();
     }
 
     /**
@@ -27,7 +22,7 @@ public class ResourceNotFoundException extends ResponseStatusException {
      * @param reason the associated reason (optional)
      */
     public ResourceNotFoundException(String reason) {
-        super(HttpStatus.NOT_FOUND, reason);
+        super(reason);
     }
 
     /**
@@ -38,6 +33,6 @@ public class ResourceNotFoundException extends ResponseStatusException {
     * @param cause  a nested exception (optional)
     */
     public ResourceNotFoundException(String reason, Throwable cause) {
-        super(HttpStatus.NOT_FOUND, reason, cause);
+        super(reason, cause);
     }
 }

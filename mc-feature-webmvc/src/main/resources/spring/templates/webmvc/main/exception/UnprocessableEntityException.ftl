@@ -1,16 +1,11 @@
 <#include "/common/Copyright.ftl">
 package ${Exception.packageName()};
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.server.ResponseStatusException;
-
 /**
 * An UnprocessableEntity exception indicates a well-formed request was
 * received, but could not be successfully processed.
 */
-@ResponseStatus(value = HttpStatus.UNPROCESSABLE_CONTENT)
-public class UnprocessableEntityException extends ResponseStatusException {
+public class UnprocessableEntityException extends RuntimeException {
 
     private static final long serialVersionUID = 2711067751568445348L;
 
@@ -18,7 +13,7 @@ public class UnprocessableEntityException extends ResponseStatusException {
     * Default Constructor
     */
     public UnprocessableEntityException() {
-        super(HttpStatus.UNPROCESSABLE_CONTENT);
+        super();
     }
 
     /**
@@ -28,7 +23,7 @@ public class UnprocessableEntityException extends ResponseStatusException {
      * @param reason the associated reason (optional)
      */
     public UnprocessableEntityException(String reason) {
-        super(HttpStatus.UNPROCESSABLE_CONTENT, reason);
+        super(reason);
     }
 
     /**
@@ -39,6 +34,6 @@ public class UnprocessableEntityException extends ResponseStatusException {
      * @param cause  a nested exception (optional)
      */
     public UnprocessableEntityException(String reason, Throwable cause) {
-        super(HttpStatus.UNPROCESSABLE_CONTENT, reason, cause);
+        super(reason, cause);
     }
 }
