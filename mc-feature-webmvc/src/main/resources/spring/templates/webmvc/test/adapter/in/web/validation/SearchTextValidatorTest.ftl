@@ -35,11 +35,11 @@ class ${SearchTextValidator.testClass()} {
 
     @Test
     void shouldAcceptValueAtMaxLength() {
-        assertThat(validator.isValid("a".repeat(24), null)).isTrue();
+        assertThat(validator.isValid("a".repeat(${SearchTextValidator.className()}.MAXLENGTH), null)).isTrue();
     }
 
     @Test
     void shouldRejectValueExceedingMaxLength() {
-        assertThat(validator.isValid("a".repeat(25), null)).isFalse();
+        assertThat(validator.isValid("a".repeat(${SearchTextValidator.className()}.MAXLENGTH+1), null)).isFalse();
     }
 }

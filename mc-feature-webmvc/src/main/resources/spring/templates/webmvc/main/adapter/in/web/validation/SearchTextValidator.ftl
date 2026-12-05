@@ -7,7 +7,7 @@ import jakarta.validation.ConstraintValidatorContext;
 
 public class ${SearchTextValidator.className()} implements ConstraintValidator<${SearchTextAnnotation.className()}, String> {
 
-    private static final int MAXLENGTH = 24;
+    public static final int MAXLENGTH = 1024;
 
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {
