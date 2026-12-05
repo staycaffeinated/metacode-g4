@@ -36,7 +36,7 @@ import tools.jackson.databind.node.ObjectNode;
  * so instead of an exception and its stack trace leaking back
  * to the client, an RFC-7807 problem description is returned.
  */
-@SuppressWarnings("java:1102")
+@SuppressWarnings("java:S1102")
 @ControllerAdvice
 @Slf4j
 public class ${GlobalExceptionHandler.className()} extends ResponseEntityExceptionHandler {
