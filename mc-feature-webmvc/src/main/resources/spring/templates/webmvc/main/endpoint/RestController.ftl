@@ -50,6 +50,7 @@ public class ${Controller.className()} {
 
     private static final int DEFAULT_PAGE_NUMBER = 0;
     private static final int DEFAULT_PAGE_SIZE = 25;
+    private static final int MAX_SAFE_PAGE_SIZE = 100;
 
     private final ${EntityCommandUseCase.className()} commandUseCase;
     private final ${EntityQueryUseCase.className()} queryUseCase;
@@ -65,7 +66,7 @@ public class ${Controller.className()} {
     </#if>
     @GetMapping (value=${Routes.className()}.${endpoint.routeConstants.findAll}, produces = MediaType.APPLICATION_JSON_VALUE )
     public List<${EntityResponse.className()}> getAll${endpoint.entityName}s() {
-        return queryUseCase.findAll${endpoint.entityName}(Pageable.unpaged())
+        return queryUseCase.findAll${endpoint.entityName}(Pageable.ofSize(MAX_SAFE_PAGE_SIZE))
                    .map(${EntityResponse.className()}::fromDomain)
                    .getContent();
     }
