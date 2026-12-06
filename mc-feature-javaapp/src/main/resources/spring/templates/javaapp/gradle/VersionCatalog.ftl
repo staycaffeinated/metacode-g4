@@ -5,7 +5,7 @@ lombokPlugin = '9.2.0'
 mockito = '5.23.0'
 sonar = '7.5.0.8588'
 spotless = '7.0.4'
-benManesPlugin = '0.62.0'
+benManesPlugin = '0.67.0'
 
 [libraries]
 assertJ = { module = "org.assertj:assertj-core", version.ref = "assertJ" }
