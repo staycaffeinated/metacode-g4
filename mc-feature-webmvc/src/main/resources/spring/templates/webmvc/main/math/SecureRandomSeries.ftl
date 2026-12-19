@@ -3,6 +3,7 @@ package ${SecureRandomSeries.packageName()};
 
 import ${ResourceIdSupplier.fqcn()};
 import ${ResourceIdFormat.fqcn()};
+import java.util.UUID;
 import lombok.NonNull;
 
 import java.math.BigInteger;
@@ -102,6 +103,13 @@ public class ${SecureRandomSeries.className()} implements ResourceIdSupplier {
     public String nextResourceId() {
         return nextString();
     }
+
+    /**
+     * Returns a 128-bit UUID built from DRBG-sourced random bits.
+     * Prefer this over {@link java.util.UUID#randomUUID()}, which uses a
+     * platform-default SecureRandom rather than the DRBG algorithm configured here.
+     */
+     public UUID nextUUID() { return new UUID(random.nextLong(), random.nextLong()); }
 
     /**
      * Returns a secure random Long value.

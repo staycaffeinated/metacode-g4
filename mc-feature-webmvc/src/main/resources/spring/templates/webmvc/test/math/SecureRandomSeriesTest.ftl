@@ -35,6 +35,12 @@ class ${SecureRandomSeries.testClass()} {
     }
 
     @Test
+    void nextUUID_returnsValue() {
+        var result = generatorUnderTest.nextUUID();
+        assertThat(result).isNotNull();
+    }
+
+    @Test
     void nextNumericResourceId_returnsOnlyDigits() {
         String result = generatorUnderTest.nextNumericResourceId();
         assertThat(result).matches("[0-9]+");
