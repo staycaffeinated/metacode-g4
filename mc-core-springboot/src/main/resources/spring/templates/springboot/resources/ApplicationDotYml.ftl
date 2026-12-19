@@ -41,6 +41,11 @@ spring:
 <#else>
     name: example-service
 </#if>
+<#if project.isWithSchema()>
+    schema-name: ${project.schema}
+<#elseif project.isWithPostgres()>
+    schema-name: "public"
+</#if>
 
 <#if project.isWebFlux()>
   webflux:
@@ -67,6 +72,7 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         id:
           new_generator_mappings: false
+        default_schema: <#noparse>"${spring.application.schema-name}"</#noparse>
 
   datasource:
     driver-class-name: org.postgresql.Driver
@@ -75,6 +81,20 @@ spring:
     password: ${DB_PASSWORD:secret}
     </#noparse>
     url: jdbc:postgresql://<#noparse>${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:</#noparse>${project.applicationName}<#noparse>}</#noparse>
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 20
+      minimum-idle: 5
+      pool-name: "springboot-hikari-cp"
+      max-lifetime: 600000    # 10min; keep below any DB/proxy idle timeout
+      keepalive-time: 120000  # ping idle connections every 2 min
+      idle-timeout: 600000
+      data-source-properties:
+        # Identifies which service the connection is for.
+        # See: https://jdbc.postgresql.org/documentation/publicapi/org/postgresql/PGProperty.html#APPLICATION_NAME
+        ApplicationName: <#noparse>"${spring.application.name}"</#noparse>
+        currentSchema: <#noparse>"${spring.application.schema-name}"</#noparse>
+
 </#if>
 
 <#if (project.isWithFlyway())>

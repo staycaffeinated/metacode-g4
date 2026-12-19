@@ -44,6 +44,10 @@ public class ProjectModel {
         return schema;
     }
 
+    public boolean isWithSchema() {
+        return schema != null && !schema.equalsIgnoreCase("public");
+    }
+
     public boolean isWithPostgres() {
         return features.contains(Feature.POSTGRES);
     }
