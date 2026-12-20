@@ -1,6 +1,7 @@
 <#include "/common/Copyright.ftl">
 package ${RootController.packageName()};
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -22,7 +23,7 @@ import ${RegisterDatabaseProperties.fqcn()};
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -41,10 +42,10 @@ class ${RootController.integrationTestClass()} implements ${RegisterDatabaseProp
 class ${RootController.integrationTestClass()} {
 </#if>
     @Autowired
-    MockMvc mockMvc;
+    MockMvcTester mockMvcTester;
 
     @Test
     void testGetHome() throws Exception {
-        mockMvc.perform(get("/")).andExpect(status().isOk());
+        assertThat(mockMvcTester.get().uri("/")).hasStatusOk();
     }
 }

@@ -13,7 +13,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.assertj.MockMvcTester;
 <#if (project.testcontainers)??>
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -38,7 +38,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 </#if>
 public abstract class AbstractIntegrationTest {
     @Autowired
-    protected MockMvc mockMvc;
+    protected MockMvcTester mockMvcTester;
 
     @Autowired
     protected JsonMapper jsonMapper;

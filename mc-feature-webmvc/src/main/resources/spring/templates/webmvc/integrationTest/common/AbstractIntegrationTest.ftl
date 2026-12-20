@@ -11,7 +11,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.assertj.MockMvcTester;
 <#if project.isWithTestContainers() && project.isWithPostgres()>
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -30,7 +30,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 </#if>
 public abstract class AbstractIntegrationTest {
     @Autowired
-    protected MockMvc mockMvc;
+    protected MockMvcTester mockMvcTester;
 
     @Autowired
     protected JsonMapper jsonMapper;
