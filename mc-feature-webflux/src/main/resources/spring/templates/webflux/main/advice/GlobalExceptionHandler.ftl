@@ -36,6 +36,8 @@ import tools.jackson.databind.node.ObjectNode;
 @ResponseBody
 public class ${GlobalExceptionHandler.className()} {
 
+    private static final String UNEXPECTED_ERROR_MESSAGE = "An unexpected error has occurred.";
+
     private final JsonMapper jsonMapper;
 
     /**
@@ -126,12 +128,12 @@ public class ${GlobalExceptionHandler.className()} {
         "java:S1172" // `exchange` is unused but needed for the method signature
     })
     public Mono<ProblemDetail> handle(ServerWebExchange exchange, Throwable ex) {
-        return problemDescription("Unexpected server error", ex, HttpStatus.INTERNAL_SERVER_ERROR);
+        return problemDescription(UNEXPECTED_ERROR_MESSAGE, ex, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     private Mono<ProblemDetail> problemDescription(String title, Throwable throwable, HttpStatus status) {
         ProblemDetail problem = ProblemDetail.forStatus(status);
-        problem.setDetail(throwable.getMessage());
+        problem.setDetail(UNEXPECTED_ERROR_MESSAGE);
         problem.setTitle(title);
         return Mono.just(problem);
     }

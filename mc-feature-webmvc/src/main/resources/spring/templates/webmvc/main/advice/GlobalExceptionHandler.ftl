@@ -41,6 +41,8 @@ import tools.jackson.databind.node.ObjectNode;
 @Slf4j
 public class ${GlobalExceptionHandler.className()} extends ResponseEntityExceptionHandler {
 
+    private static final String UNEXPECTED_ERROR_MESSAGE = "An unexpected error has occurred.";
+
     private final JsonMapper jsonMapper;
 
     public GlobalExceptionHandler(JsonMapper jsonMapper) {
@@ -117,7 +119,8 @@ public class ${GlobalExceptionHandler.className()} extends ResponseEntityExcepti
     @ExceptionHandler(SQLException.class)
     public ResponseEntity<ProblemDetail> handleSQLException(SQLException ex, WebRequest request) {
         String message = String.format("Database Error: %s : %s ", ex.getErrorCode(), ex.getLocalizedMessage());
-        return problemDescription(message, ex, HttpStatus.SERVICE_UNAVAILABLE);
+        log.info(message);
+        return problemDescription(UNEXPECTED_ERROR_MESSAGE, ex, HttpStatus.SERVICE_UNAVAILABLE);
     }
 
 
@@ -176,7 +179,7 @@ public class ${GlobalExceptionHandler.className()} extends ResponseEntityExcepti
      */
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ProblemDetail> handleUncaughtException(RuntimeException ex) {
-        return problemDescription("An unexpected error occurred", ex, HttpStatus.INTERNAL_SERVER_ERROR);
+        return problemDescription(UNEXPECTED_ERROR_MESSAGE, ex, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     /**
@@ -220,8 +223,9 @@ public class ${GlobalExceptionHandler.className()} extends ResponseEntityExcepti
      * @return a ResponseEntity with a body containing the problem descriptionn
      */
     private ResponseEntity<ProblemDetail> problemDescription(String title, Throwable throwable, HttpStatus status) {
+        log.info(throwable.getMessage());
         ProblemDetail pd = ProblemDetail.forStatus(status);
-        pd.setDetail(throwable.getMessage());
+        pd.setDetail(UNEXPECTED_ERROR_MESSAGE);
         pd.setTitle(title);
         return ResponseEntity.status(status).body(pd);
     }
