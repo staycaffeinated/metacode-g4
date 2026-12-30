@@ -21,6 +21,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -320,6 +321,61 @@ class GlobalExceptionHandlerTest {
         // handler must store only the part before the first dot
         String expectedTruncated = fullPath.substring(0, fullPath.indexOf('.'));
         assertThat(errors.get(0).get("method").asString()).isEqualTo(expectedTruncated);
+     }
+
+
+     @Nested
+     class SanitizeForLogUseCases {
+         @Test
+         void sanitizeForLog_whenNull_returnsLiteralNull() {
+             assertThat(GlobalExceptionHandler.sanitizeForLog(null)).isEqualTo("null");
+         }
+
+         @Test
+         void sanitizeForLog_whenEmpty_returnsEmpty() {
+             assertThat(GlobalExceptionHandler.sanitizeForLog("")).isEmpty();
+         }
+
+         @ParameterizedTest
+         @MethodSource("provideCleanValues")
+         void sanitizeForLog_whenNoControlChars_returnsUnchanged(Object input, String expected) {
+             assertThat(GlobalExceptionHandler.sanitizeForLog(input)).isEqualTo(expected);
+         }
+
+         @ParameterizedTest
+         @MethodSource("provideControlCharValues")
+         void sanitizeForLog_whenControlCharsPresent_replacesWithUnderscore(String input, String expected) {
+             assertThat(GlobalExceptionHandler.sanitizeForLog(input)).isEqualTo(expected);
+         }
+
+
+         static Stream<Arguments> provideCleanValues() {
+             return Stream.of(
+                           Arguments.of("hello", "hello"),
+                           Arguments.of("hello world", "hello world"),
+                           Arguments.of(42, "42"),
+                           Arguments.of(3.14, "3.14"));
+         }
+
+         static Stream<Arguments> provideControlCharValues() {
+             return Stream.of(
+                    Arguments.of("foo\nbar", "foo_bar"),           // LF — log line injection
+                    Arguments.of("foo\rbar", "foo_bar"),           // CR — terminal overwrite
+                    Arguments.of("foo\tbar", "foo_bar"),           // tab — log parser misalignment
+                    Arguments.of("foo\0bar", "foo_bar"),           // null byte
+                    Arguments.of("foo^[bar", "foo_bar"),           // ESC (^[) — ANSI escape lead
+                    Arguments.of("foo^Abar", "foo_bar"),           // SOH (^A) — Ctrl-A
+                    Arguments.of("foo^Gbar", "foo_bar"),           // BEL (^G) — terminal bell
+                    Arguments.of("foo^Hbar", "foo_bar"),           // BS  (^H) — backspace overwrite
+                    Arguments.of("foo^\\bar", "foo_bar"),          // FS  (^\) — caret-backslash
+                    Arguments.of("foo^]bar", "foo_bar"),           // GS  (^]) — caret-close-bracket
+                    Arguments.of("foo^^bar", "foo_bar"),           // RS  (^^) — caret-caret
+                    Arguments.of("foo^_bar", "foo_bar"),           // US  (^_) — caret-underscore
+                    Arguments.of("\nmalicious entry", "_malicious entry"),   // leading LF
+                    Arguments.of("clean\r\ninjected", "clean__injected"),    // CRLF pair
+                    Arguments.of("\r\n\t\0^[", "_____"));      // all control chars, nothing clean
+         }
+
      }
 
 

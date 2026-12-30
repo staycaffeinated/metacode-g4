@@ -81,7 +81,7 @@ public class ${GlobalExceptionHandler.className()} extends ResponseEntityExcepti
                 "Constraint violation: {} on property {} with value {} in class {}",
                 message,
                 propertyPath,
-                invalidValue,
+                sanitizeForLog(invalidValue),
                 className);
 
             objectNode.put("reason", message);
@@ -228,6 +228,19 @@ public class ${GlobalExceptionHandler.className()} extends ResponseEntityExcepti
         pd.setDetail(UNEXPECTED_ERROR_MESSAGE);
         pd.setTitle(title);
         return ResponseEntity.status(status).body(pd);
+    }
+
+    static String sanitizeForLog(Object value) {
+        if (value == null) {
+            return "null";
+        }
+        <#noparse>
+        // Allowlist: keep only printable ASCII (0x20–0x7E). Strips control chars, ANSI
+        // escape sequences, Unicode direction overrides, and other log-injection vectors.
+        return value.toString()
+            .replaceAll("\\^[A-Z\\[\\\\\\]^_]", "_")  // ^A-^Z, ^[, ^\, ^], ^^, ^_
+            .replaceAll("[^\\x20-\\x7E]", "_");
+        </#noparse>
     }
 }
 
