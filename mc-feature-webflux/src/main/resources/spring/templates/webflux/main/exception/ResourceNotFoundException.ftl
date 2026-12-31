@@ -1,11 +1,14 @@
 <#include "/common/Copyright.ftl">
 package ${ResourceNotFoundException.packageName()};
 
+import java.io.Serial;
+
 /**
  * Resource not found
  */
 public class ResourceNotFoundException extends RuntimeException {
 
+    @Serial
 	private static final long serialVersionUID = -7445467825071886229L;
 
 	public ResourceNotFoundException() {

@@ -1,12 +1,15 @@
 <#include "/common/Copyright.ftl">
 package ${Exception.packageName()};
 
+import java.io.Serial;
+
 /**
 * An UnprocessableEntity exception indicates a well-formed request was
 * received, but could not be successfully processed.
 */
 public class UnprocessableEntityException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 2711067751568445348L;
 
     /**
