@@ -118,8 +118,7 @@ public class ${GlobalExceptionHandler.className()} extends ResponseEntityExcepti
      */
     @ExceptionHandler(SQLException.class)
     public ResponseEntity<ProblemDetail> handleSQLException(SQLException ex, WebRequest request) {
-        String message = String.format("Database Error: %s : %s ", ex.getErrorCode(), ex.getLocalizedMessage());
-        log.info(message);
+        log.info("The database rejected a query: {} : {}", ex.getErrorCode(), ex.getLocalizedMessage(), ex);
         return problemDescription(UNEXPECTED_ERROR_MESSAGE, ex, HttpStatus.SERVICE_UNAVAILABLE);
     }
 
