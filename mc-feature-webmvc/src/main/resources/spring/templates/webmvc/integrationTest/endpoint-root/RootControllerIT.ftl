@@ -45,7 +45,7 @@ class ${RootController.integrationTestClass()} {
     MockMvcTester mockMvcTester;
 
     @Test
-    void testGetHome() throws Exception {
+    void testGetHome() {
         assertThat(mockMvcTester.get().uri("/")).hasStatusOk();
     }
 }

@@ -14,7 +14,6 @@ import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.reset;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(${RootController.className()}.class)
@@ -33,7 +32,7 @@ class RootControllerTest {
          * Ensure the root controller handles GET requests
          */
         @Test
-        void shouldGetRootPage() throws Exception {
+        void shouldGetRootPage()  {
             assertThat(mockMvcTester.get().uri("/")).hasStatusOk();
         }
     }
