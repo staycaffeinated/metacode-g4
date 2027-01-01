@@ -132,6 +132,7 @@ public class ${GlobalExceptionHandler.className()} {
     }
 
     private Mono<ProblemDetail> problemDescription(String title, Throwable throwable, HttpStatus status) {
+        log.info("Error noted: {} : {}", title, throwable.getMessage());
         ProblemDetail problem = ProblemDetail.forStatus(status);
         problem.setDetail(UNEXPECTED_ERROR_MESSAGE);
         problem.setTitle(title);
