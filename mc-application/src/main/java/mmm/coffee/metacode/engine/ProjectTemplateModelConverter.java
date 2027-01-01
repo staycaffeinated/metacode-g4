@@ -45,6 +45,30 @@ public class ProjectTemplateModelConverter {
         tokens.put("testBasePackagePath", appModule + "/src/test/java/" + packagePath);
         tokens.put("integrationTestBasePackagePath", appModule + "/src/integrationTest/java/" + packagePath);
         tokens.put("testFixturesBasePackagePath", appModule + "/src/testFixtures/java/" + packagePath);
+        addArchetypeSubPathTokens(tokens, d);
         return tokens;
+    }
+
+    /**
+     * Adds {archetypeName}SubPath tokens so catalog destinations can reference
+     * layout-specific sub-packages without hardcoding them.
+     * For example, RootControllerSubPath resolves to "adapter/inbound/web/home"
+     * in HEXAGONAL and "interfaces/rest" in CLEAN architecture.
+     */
+    private void addArchetypeSubPathTokens(Map<String, String> tokens, ProjectDescriptor d) {
+        PackageLayout layout = PackageLayout.load(d.getArchitecture().layoutResource());
+        String basePackagePrefix = d.getBasePackage() + ".";
+        layout.buildArchetypeModels(d.getBasePackage()).forEach((name, model) -> {
+            String fullPkg = model.packageName();
+            String subPath;
+            if (fullPkg.startsWith(basePackagePrefix)) {
+                subPath = fullPkg.substring(basePackagePrefix.length()).replace('.', '/');
+            } else if (fullPkg.equals(d.getBasePackage())) {
+                subPath = "";
+            } else {
+                subPath = fullPkg.replace('.', '/');
+            }
+            tokens.put(name + "SubPath", subPath);
+        });
     }
 }

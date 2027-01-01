@@ -8,6 +8,7 @@ import java.time.ZoneId;
 import java.util.Map;
 import java.util.Set;
 import mmm.coffee.metacode.core.archetype.ArchetypeModel;
+import mmm.coffee.metacode.core.descriptor.Architecture;
 import mmm.coffee.metacode.core.descriptor.Feature;
 import mmm.coffee.metacode.core.descriptor.Flavor;
 import mmm.coffee.metacode.core.descriptor.ProjectDescriptor;
@@ -153,6 +154,26 @@ class ProjectTemplateModelConverterTest {
         Map<String, String> tokens = converter.toMustacheTokens(projectDescriptor());
         assertThat(tokens)
                 .containsEntry("testFixturesBasePackagePath", APP_MODULE + "/src/testFixtures/java/" + PACKAGE_PATH);
+    }
+
+    @Test
+    void toMustacheTokens_addsRootControllerSubPathForHexagonalArch() {
+        Map<String, String> tokens = converter.toMustacheTokens(projectDescriptor());
+        assertThat(tokens).containsEntry("RootControllerSubPath", "adapter/inbound/web/home");
+    }
+
+    @Test
+    void toMustacheTokens_addsRootControllerSubPathForCleanArch() {
+        var d = ProjectDescriptor.builder()
+                .applicationName("my-app")
+                .basePackage(BASE_PACKAGE)
+                .baseDirectory("/tmp/my-app")
+                .appModule(APP_MODULE)
+                .javaVersion("21")
+                .architecture(Architecture.CLEAN)
+                .build();
+        Map<String, String> tokens = converter.toMustacheTokens(d);
+        assertThat(tokens).containsEntry("RootControllerSubPath", "interfaces/rest");
     }
 
     // ── line 22: null flavor → empty string ──────────────────────────────────
