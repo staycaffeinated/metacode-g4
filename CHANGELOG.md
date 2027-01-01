@@ -1,11 +1,35 @@
-## Uncommitted
+## 15.2.0
 
-* Bumped:
-    * H2 to 2.6.260
-    * OpenApi Starter to 3.3.1
-    * RSQL to 7.0.3
-    * Spring Boot to 4.2.1
-    * Spring Cloud to 5.1.1
+### Improvements and Changes
+
+* OpenAPI 3 annotations added to generated REST controllers. `@Parameter` is now emitted on `@PathVariable` arguments, and `@io.swagger.v3.oas.annotations.parameters.RequestBody` is emitted on POST and PUT request bodies, when the `openapi` feature is active.
+
+* `RootControllerIT` was written to the wrong directory when generating a project with the `clean` architecture flavor. The destination path is now derived from the active package layout so the file lands in the correct package folder for both `hexagonal` and `clean` architectures.
+
+* Integration test templates updated from `MockMvc` to `MockMvcTester`, matching the Spring Boot 4.x API.
+
+* User-provided data is now sanitized (newlines stripped) before being included in log messages, preventing log injection.
+
+* Generated exception classes include `@Serial` on `serialVersionUID` fields.
+
+* The `GlobalExceptionHandler` logs the underlying throwable message alongside the exception, making stack traces easier to correlate.
+
+* A `nextUUID()` convenience method was added to the generated `ResourceIdGenerator`.
+
+* Generated `application.yml` now includes HikariCP connection-pool properties and the schema DDL-auto setting, which were inadvertently dropped in a prior release.
+
+* Problem detail responses use the standard RFC 9457 message rather than a custom string.
+
+* SLF4J placeholder syntax used consistently in SQL exception log messages.
+
+### Library Maintenance
+
+* H2 to 2.6.260
+* OpenAPI Starter (springdoc) to 3.3.1
+* RSQL to 7.0.3
+* Spring Boot to 4.2.1
+* Spring Cloud to 5.1.1
+* Swagger Annotations to 3.0.0
 
 ## 15.1.0
 
