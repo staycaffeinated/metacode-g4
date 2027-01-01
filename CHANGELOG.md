@@ -1,5 +1,12 @@
 ## Uncommitted
 
+* Bumped:
+    * H2 to 2.6.260
+    * OpenApi Starter to 3.3.1
+    * RSQL to 7.0.3
+    * Spring Boot to 4.2.1
+    * Spring Cloud to 5.1.1
+
 ## 15.1.0
 
 ### Improvements and Changes
