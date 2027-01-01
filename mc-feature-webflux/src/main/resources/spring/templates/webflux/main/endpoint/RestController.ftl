@@ -15,6 +15,7 @@ import ${EntityResponse.fqcn()};
 
 <#if endpoint.isWithOpenApi()>
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -64,7 +65,8 @@ public class ${Controller.className()} {
         @ApiResponse(responseCode = "400", description = "An invalid ID was supplied")})
 </#if>
     @GetMapping(value=${Routes.className()}.${endpoint.routeConstants.findOne}, produces = MediaType.APPLICATION_JSON_VALUE )
-    public Mono<${EntityResponse.className()}> get${endpoint.entityName}ById(@PathVariable @${ResourceIdAnnotation.className()} String id) {
+    public Mono<${EntityResponse.className()}> get${endpoint.entityName}ById(
+            <#if endpoint.isWithOpenApi()>@Parameter(description = "The ${endpoint.entityName} resource identifier", required = true) </#if>@PathVariable @${ResourceIdAnnotation.className()} String id) {
         return ${endpoint.entityVarName}Service.findByResourceId(id)
                 .switchIfEmpty(Mono.error(new ${ResourceNotFoundException.className()}(id))).map(${EntityResponse.className()}::fromDomain);
     }
@@ -112,7 +114,9 @@ public class ${Controller.className()} {
 </#if>
     @PutMapping(value=${Routes.className()}.${endpoint.routeConstants.update}, produces = MediaType.APPLICATION_JSON_VALUE )
     @Validated(${OnUpdateAnnotation.className()}.class)
-    public Mono<${EntityResponse.className()}> update${endpoint.entityName}(@PathVariable @${ResourceIdAnnotation.className()} String id, @RequestBody ${EntityRequest.className()} request) {
+    public Mono<${EntityResponse.className()}> update${endpoint.entityName}(
+            <#if endpoint.isWithOpenApi()>@Parameter(description = "The ${endpoint.entityName} resource identifier", required = true) </#if>@PathVariable @${ResourceIdAnnotation.className()} String id,
+            @RequestBody ${EntityRequest.className()} request) {
         if (!Objects.equals(id, request.resourceId())) {
             log.error("Update declined: mismatch between query string identifier, {}, and resource identifier, {}", id, request.resourceId());
             return Mono.error(new UnprocessableEntityException("Mismatch between the identifiers in the URI and the payload"));
@@ -130,7 +134,8 @@ public class ${Controller.className()} {
 </#if>
     @DeleteMapping(value=${Routes.className()}.${endpoint.routeConstants.delete})
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public Mono<Long> delete${endpoint.entityName}(@PathVariable @${ResourceIdAnnotation.className()} String id) {
+    public Mono<Long> delete${endpoint.entityName}(
+            <#if endpoint.isWithOpenApi()>@Parameter(description = "The ${endpoint.entityName} resource identifier", required = true) </#if>@PathVariable @${ResourceIdAnnotation.className()} String id) {
         return ${endpoint.entityVarName}Service.delete${endpoint.entityName}ByResourceId(id);
     }
 }

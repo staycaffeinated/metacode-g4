@@ -80,7 +80,8 @@ public class ${Controller.className()} {
     @ApiResponse(responseCode = "400", description = "An invalid ID was supplied")})
     </#if>
     @GetMapping(value=${Routes.className()}.${endpoint.routeConstants.findOne}, produces = MediaType.APPLICATION_JSON_VALUE )
-    public ResponseEntity<${EntityResponse.className()}> get${endpoint.entityName}ById(@PathVariable @ResourceId String id) {
+    public ResponseEntity<${EntityResponse.className()}> get${endpoint.entityName}ById(
+            <#if endpoint.isWithOpenApi()>@Parameter(description = "The ${endpoint.entityName} resource identifier", required = true) </#if>@PathVariable @ResourceId String id) {
         return queryUseCase.find${endpoint.entityName}ByResourceId(id)
             .map(${EntityResponse.className()}::fromDomain)
             .map(ResponseEntity::ok)
@@ -113,7 +114,9 @@ public class ${Controller.className()} {
     @ApiResponse(responseCode = "400", description = "Incorrect data was submitted")})
 </#if>
     @PutMapping(value=${Routes.className()}.${endpoint.routeConstants.update}, produces = MediaType.APPLICATION_JSON_VALUE )
-    public ResponseEntity<${EntityResponse.className()}> update${endpoint.entityName}(@PathVariable @ResourceId String id, @RequestBody @Validated(OnUpdate.class) ${EntityRequest.className()} request) {
+    public ResponseEntity<${EntityResponse.className()}> update${endpoint.entityName}(
+            <#if endpoint.isWithOpenApi()>@Parameter(description = "The ${endpoint.entityName} resource identifier", required = true) </#if>@PathVariable @ResourceId String id,
+            @RequestBody @Validated(OnUpdate.class) ${EntityRequest.className()} request) {
         if (!id.equals(request.resourceId())) {
             throw new UnprocessableEntityException("The identifier in the query string and request body do not match");
         }
@@ -129,7 +132,8 @@ public class ${Controller.className()} {
     @ApiResponse(responseCode = "400", description = "An incorrect identifier was submitted")})
 </#if>
     @DeleteMapping(value=${Routes.className()}.${endpoint.routeConstants.delete})
-    public ResponseEntity<${EntityResponse.className()}> delete${endpoint.entityName}(@PathVariable @ResourceId String id) {
+    public ResponseEntity<${EntityResponse.className()}> delete${endpoint.entityName}(
+            <#if endpoint.isWithOpenApi()>@Parameter(description = "The ${endpoint.entityName} resource identifier", required = true) </#if>@PathVariable @ResourceId String id) {
         return commandUseCase.delete${endpoint.entityName}ByResourceId(id)
             .map(${EntityResponse.className()}::fromDomain)
             .map(ResponseEntity::ok)
