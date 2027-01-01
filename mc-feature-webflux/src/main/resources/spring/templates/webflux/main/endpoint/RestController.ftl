@@ -101,7 +101,11 @@ public class ${Controller.className()} {
 </#if>
     @PostMapping (value=${Routes.className()}.${endpoint.routeConstants.create}, produces = MediaType.APPLICATION_JSON_VALUE)
     @Validated(${OnCreateAnnotation.className()}.class)
-    public Mono<ResponseEntity<${ResourceIdentity.className()}>> create${endpoint.entityName}(@RequestBody ${EntityRequest.className()} request ) {
+    public Mono<ResponseEntity<${ResourceIdentity.className()}>> create${endpoint.entityName}(
+            <#if endpoint.isWithOpenApi()>@io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    description = "The ${endpoint.entityName} to create", required = true,
+                    content = @Content(schema = @Schema(implementation = ${EntityRequest.className()}.class)))
+            </#if>@RequestBody ${EntityRequest.className()} request) {
         Mono<String> id = ${endpoint.entityVarName}Service.create${endpoint.entityName}(request.toDomain());
         return id.map(value -> ResponseEntity.status(HttpStatus.CREATED).body(new ${ResourceIdentity.className()}(value)));
     }
@@ -116,7 +120,10 @@ public class ${Controller.className()} {
     @Validated(${OnUpdateAnnotation.className()}.class)
     public Mono<${EntityResponse.className()}> update${endpoint.entityName}(
             <#if endpoint.isWithOpenApi()>@Parameter(description = "The ${endpoint.entityName} resource identifier", required = true) </#if>@PathVariable @${ResourceIdAnnotation.className()} String id,
-            @RequestBody ${EntityRequest.className()} request) {
+            <#if endpoint.isWithOpenApi()>@io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    description = "The updated ${endpoint.entityName} data", required = true,
+                    content = @Content(schema = @Schema(implementation = ${EntityRequest.className()}.class)))
+            </#if>@RequestBody ${EntityRequest.className()} request) {
         if (!Objects.equals(id, request.resourceId())) {
             log.error("Update declined: mismatch between query string identifier, {}, and resource identifier, {}", id, request.resourceId());
             return Mono.error(new UnprocessableEntityException("Mismatch between the identifiers in the URI and the payload"));

@@ -98,7 +98,11 @@ public class ${Controller.className()} {
     @ApiResponse(responseCode = "400", description = "An invalid ID was supplied")})
 </#if>
     @PostMapping (value=${Routes.className()}.${endpoint.routeConstants.create}, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<${EntityResponse.className()}> create${endpoint.entityName}(@RequestBody @Validated(OnCreate.class) ${EntityRequest.className()} request ) {
+    public ResponseEntity<${EntityResponse.className()}> create${endpoint.entityName}(
+            <#if endpoint.isWithOpenApi()>@io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    description = "The ${endpoint.entityName} to create", required = true,
+                    content = @Content(schema = @Schema(implementation = ${EntityRequest.className()}.class)))
+            </#if>@RequestBody @Validated(OnCreate.class) ${EntityRequest.className()} request) {
         ${EntityResource.className()} savedResource = commandUseCase.create${endpoint.entityName} ( request.toDomain() );
         URI uri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -116,7 +120,10 @@ public class ${Controller.className()} {
     @PutMapping(value=${Routes.className()}.${endpoint.routeConstants.update}, produces = MediaType.APPLICATION_JSON_VALUE )
     public ResponseEntity<${EntityResponse.className()}> update${endpoint.entityName}(
             <#if endpoint.isWithOpenApi()>@Parameter(description = "The ${endpoint.entityName} resource identifier", required = true) </#if>@PathVariable @ResourceId String id,
-            @RequestBody @Validated(OnUpdate.class) ${EntityRequest.className()} request) {
+            <#if endpoint.isWithOpenApi()>@io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    description = "The updated ${endpoint.entityName} data", required = true,
+                    content = @Content(schema = @Schema(implementation = ${EntityRequest.className()}.class)))
+            </#if>@RequestBody @Validated(OnUpdate.class) ${EntityRequest.className()} request) {
         if (!id.equals(request.resourceId())) {
             throw new UnprocessableEntityException("The identifier in the query string and request body do not match");
         }
